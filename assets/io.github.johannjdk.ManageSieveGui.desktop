@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=ManageSieve GUI
+GenericName=ManageSieve script editor
+Comment=Manage Sieve mail filter scripts
+Exec=managesieve-gui %U
+Icon=io.github.johannjdk.ManageSieveGui
+Terminal=false
+Categories=Utility;Network;Email;
+Keywords=sieve;managesieve;mail;filter;imap;dovecot;
+StartupWMClass=managesieve-gui

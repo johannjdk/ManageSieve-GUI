@@ -1,0 +1,13 @@
+Package: managesieve-gui
+Version: @VERSION@
+Architecture: @ARCH@
+Maintainer: Johann Judek <johannjudek@users.noreply.github.com>
+Homepage: https://github.com/johannjdk/ManageSieve-GUI
+Depends: libc6
+Provides: managesieve-gui
+Section: utils
+Priority: optional
+Description: Native Qt GUI client for ManageSieve (standalone bundle)
+ ManageSieve GUI provides a lightweight native interface for managing
+ server-side Sieve mail filter scripts.
+ This standalone package bundles all Python and Qt dependencies.
