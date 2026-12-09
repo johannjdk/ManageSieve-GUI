@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ManageSieve GUI - Installation</title>
+  <link rel="icon" type="image/png" href="assets/managesieve-gui.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="page">
+    <div id="header">
+      <img src="assets/managesieve-gui.png" alt="ManageSieve GUI logo" width="48" height="48">
+      <div>
+        <h1>ManageSieve GUI</h1>
+        <p>Lightweight native Qt desktop client for ManageSieve</p>
+      </div>
+    </div>
+
+    <div id="nav">
+      <a href="index.html">Download</a>
+      <a href="features.html">Features</a>
+      <a href="install.html" class="active">Installation</a>
+      <a href="https://github.com/johannjdk/ManageSieve-GUI">GitHub Repository</a>
+    </div>
+
+    <div id="content">
+      <h2>Linux Quick Installer</h2>
+      <p>Install the latest release automatically on Debian, Ubuntu, Arch Linux, or Fedora:</p>
+      <pre><code>curl -fsSL https://raw.githubusercontent.com/johannjdk/ManageSieve-GUI/main/scripts/install-linux.sh | sh</code></pre>
+
+      <h2>macOS &amp; Windows</h2>
+      <p>
+        Download the matching <code>.dmg</code> disk image for macOS (Apple Silicon or Intel) or the
+        portable <code>.zip</code> archive for Windows from the <a href="index.html">Download</a> page.
+      </p>
+
+      <h2>Installation from Source</h2>
+      <p>Requires Python 3.11+ and PySide6 6.5+:</p>
+      <pre><code>git clone https://github.com/johannjdk/ManageSieve-GUI.git
+cd ManageSieve-GUI
+pip install -r requirements.txt
+python3 run_managesieve.py</code></pre>
+      <p>Or install it as a Python package:</p>
+      <pre><code>pip install .
+managesieve-gui</code></pre>
+    </div>
+
+    <div id="footer">
+      ManageSieve GUI - MIT License -
+      <a href="https://github.com/johannjdk/ManageSieve-GUI">github.com/johannjdk/ManageSieve-GUI</a>
+    </div>
+  </div>
+</body>
+</html>

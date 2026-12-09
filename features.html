@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ManageSieve GUI - Features</title>
+  <link rel="icon" type="image/png" href="assets/managesieve-gui.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="page">
+    <div id="header">
+      <img src="assets/managesieve-gui.png" alt="ManageSieve GUI logo" width="48" height="48">
+      <div>
+        <h1>ManageSieve GUI</h1>
+        <p>Lightweight native Qt desktop client for ManageSieve</p>
+      </div>
+    </div>
+
+    <div id="nav">
+      <a href="index.html">Download</a>
+      <a href="features.html" class="active">Features</a>
+      <a href="install.html">Installation</a>
+      <a href="https://github.com/johannjdk/ManageSieve-GUI">GitHub Repository</a>
+    </div>
+
+    <div id="content">
+      <h2>Overview</h2>
+      <p>
+        ManageSieve GUI is a native PySide6 desktop application focused on speed, clarity, and
+        standard Qt widgets. It connects directly to mail servers without external network
+        libraries or custom themes.
+      </p>
+
+      <h2>Connections &amp; Security</h2>
+      <ul>
+        <li>Multi-server tab connections with independent keep-alive (NOOP) timers</li>
+        <li>STARTTLS, Direct TLS, and Plain TCP with optional TLS certificate verification and client certificates</li>
+        <li>SASL authentication: PLAIN, LOGIN, EXTERNAL, OAUTHBEARER, and XOAUTH2</li>
+        <li>Saved connection profiles and optional password storage in the system keyring</li>
+      </ul>
+
+      <h2>Script Editor &amp; Rule Tools</h2>
+      <ul>
+        <li>Sieve syntax highlighting, line numbers, auto-indentation, bracket matching, and find/replace</li>
+        <li>Server-side syntax validation (CHECKSCRIPT), quota check (HAVESPACE), and error/warning line highlighting</li>
+        <li>Unified diff comparison against the current server version</li>
+        <li>Visual Rule Builder for creating filter rules without memorizing Sieve syntax</li>
+      </ul>
+    </div>
+
+    <div id="footer">
+      ManageSieve GUI - MIT License -
+      <a href="https://github.com/johannjdk/ManageSieve-GUI">github.com/johannjdk/ManageSieve-GUI</a>
+    </div>
+  </div>
+</body>
+</html>
