@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "managesieve-gui"
+version = "0.1.0"
+description = "Lightweight native Qt (PySide6) GUI client for ManageSieve"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.11"
+authors = [
+    { name = "johannjdk", url = "https://github.com/johannjdk" }
+]
+dependencies = [
+    "PySide6>=6.5",
+]
+
+[project.urls]
+Homepage = "https://github.com/johannjdk/ManageSieve-GUI"
+Repository = "https://github.com/johannjdk/ManageSieve-GUI"
+
+[project.gui-scripts]
+managesieve-gui = "managesieve_gui.app:main"
+
+[tool.setuptools.packages.find]
+include = ["managesieve_gui*"]
