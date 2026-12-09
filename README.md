@@ -9,6 +9,14 @@ A lightweight native Qt (PySide6) desktop client for managing server-side Sieve 
 - Saved connection profiles and optional system keyring password storage
 - Sieve editor with syntax highlighting, server-side validation, diff view, and a Visual Rule Builder
 
+## Screenshots
+
+![Main window](screenshots/MainWindowConnected.PNG)
+
+![Connection profiles](screenshots/Connect.PNG)
+
+![Visual Rule Builder](screenshots/Rule%20Builder.PNG)
+
 ## Requirements
 
 - Python 3.11+
