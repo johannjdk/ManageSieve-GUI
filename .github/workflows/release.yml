@@ -169,7 +169,7 @@ jobs:
           if-no-files-found: error
 
   windows:
-    name: Build Windows archive (x64)
+    name: Build Windows portable & installer (x64)
     needs: verify-version
     runs-on: windows-latest
     steps:
@@ -179,14 +179,29 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Build portable archive
+      - name: Ensure Inno Setup is installed
+        shell: pwsh
+        run: |
+          $iscc = Get-Command "ISCC.exe" -ErrorAction SilentlyContinue
+          $defaultPath = Join-Path ${env:ProgramFiles(x86)} "Inno Setup 6\ISCC.exe"
+          if (-not $iscc -and -not (Test-Path $defaultPath)) {
+            choco install innosetup -y --no-progress
+          }
+
+      - name: Build portable archive and installer
         shell: pwsh
         run: .\scripts\build-windows.ps1
 
       - uses: actions/upload-artifact@v4
         with:
-          name: windows-archive-x64
-          path: dist/managesieve-gui-*-windows-x64.zip
+          name: windows-portable-x64
+          path: dist/managesieve-gui-*-windows-x64-portable.zip
+          if-no-files-found: error
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows-installer-x64
+          path: dist/managesieve-gui-*-windows-x64-setup.exe
           if-no-files-found: error
 
   publish:

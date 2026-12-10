@@ -1,4 +1,4 @@
-# Build a portable Windows release on a Windows x64 machine.
+# Build a portable Windows ZIP archive and an Inno Setup installer on a Windows x64 machine.
 $ErrorActionPreference = "Stop"
 
 if ($env:OS -ne "Windows_NT") {
@@ -32,10 +32,39 @@ $specDir = Join-Path $buildDir "spec"
 $pyInstallerDist = Join-Path $buildDir "dist"
 $iconFile = Join-Path $buildDir "managesieve-gui.ico"
 $appDir = Join-Path $pyInstallerDist "ManageSieve GUI"
-$archive = Join-Path $distDir "$packageName-$version-windows-x64.zip"
+$archive = Join-Path $distDir "$packageName-$version-windows-x64-portable.zip"
+$installerBaseName = "$packageName-$version-windows-x64-setup"
+$installer = Join-Path $distDir "$installerBaseName.exe"
+$issScript = Join-Path $projectRoot "packaging\windows\managesieve-gui.iss"
+$licenseFile = Join-Path $projectRoot "LICENSE"
+
+function Find-InnoSetupCompiler {
+    $cmd = Get-Command "ISCC.exe" -ErrorAction SilentlyContinue
+    if ($cmd) {
+        return $cmd.Source
+    }
+
+    $candidates = @(
+        (Join-Path ${env:ProgramFiles(x86)} "Inno Setup 6\ISCC.exe"),
+        (Join-Path $env:ProgramFiles "Inno Setup 6\ISCC.exe"),
+        (Join-Path $env:LOCALAPPDATA "Programs\Inno Setup 6\ISCC.exe")
+    )
+    foreach ($candidate in $candidates) {
+        if ($candidate -and (Test-Path $candidate)) {
+            return $candidate
+        }
+    }
+
+    return $null
+}
+
+$iscc = Find-InnoSetupCompiler
+if (-not $iscc) {
+    throw "Inno Setup 6 (ISCC.exe) is required to build the Windows installer. Install it via 'winget install JRSoftware.InnoSetup' or 'choco install innosetup'."
+}
 
 Remove-Item -Recurse -Force $buildDir -ErrorAction SilentlyContinue
-Remove-Item -Force $archive -ErrorAction SilentlyContinue
+Remove-Item -Force $archive, $installer -ErrorAction SilentlyContinue
 New-Item -ItemType Directory -Force $workDir, $specDir, $pyInstallerDist, $distDir | Out-Null
 
 $iconConverter = @'
@@ -71,4 +100,20 @@ if (-not (Test-Path (Join-Path $appDir "ManageSieve GUI.exe"))) {
 }
 
 Compress-Archive -Path $appDir -DestinationPath $archive -Force
-Write-Host "==> Built $archive" -ForegroundColor Green
+Write-Host "==> Built portable archive: $archive" -ForegroundColor Green
+
+Write-Host "==> Building Windows installer (Inno Setup)" -ForegroundColor Cyan
+& $iscc `
+    "/DAppVersion=$version" `
+    "/DSourceDir=$appDir" `
+    "/DOutputDir=$distDir" `
+    "/DOutputBaseFilename=$installerBaseName" `
+    "/DIconFile=$iconFile" `
+    "/DLicenseFile=$licenseFile" `
+    $issScript
+
+if ($LASTEXITCODE -ne 0 -or -not (Test-Path $installer)) {
+    throw "Inno Setup failed to produce $installer."
+}
+
+Write-Host "==> Built installer: $installer" -ForegroundColor Green
