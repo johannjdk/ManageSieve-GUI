@@ -79,5 +79,113 @@ set_plist_version "CFBundleVersion"
 codesign --force --deep --sign - "$app_bundle"
 codesign --verify --deep --strict --verbose=2 "$app_bundle"
 
-hdiutil create -volname "ManageSieve GUI" -srcfolder "$app_bundle" -ov -format UDZO "$artifact"
+dmg_root="$build_dir/dmg-root"
+dmg_bg_dir="$dmg_root/.background"
+dmg_bg="$dmg_bg_dir/background.png"
+rw_dmg="$build_dir/${package_name}-${version}-macos-${package_arch}-rw.dmg"
+mount_dir="$build_dir/dmg-mount"
+volume_name="ManageSieve GUI"
+
+rm -rf "$dmg_root" "$mount_dir" "$rw_dmg"
+mkdir -p "$dmg_bg_dir" "$mount_dir"
+
+ditto "$app_bundle" "$dmg_root/ManageSieve GUI.app"
+ln -s /Applications "$dmg_root/Applications"
+
+# Render a clean drag-and-drop background image using PySide6 (already installed in build_venv)
+"$python_bin" - "$dmg_bg" <<'EOF'
+import sys
+from PySide6.QtCore import QPointF, QRectF, Qt
+from PySide6.QtGui import QColor, QFont, QGuiApplication, QImage, QPainter, QPainterPath, QPen
+
+app = QGuiApplication.instance() or QGuiApplication([])
+width, height = 560, 360
+image = QImage(width, height, QImage.Format_ARGB32)
+image.fill(QColor("#F5F6F8"))
+
+painter = QPainter(image)
+painter.setRenderHint(QPainter.Antialiasing, True)
+painter.setRenderHint(QPainter.TextAntialiasing, True)
+
+# Subtle dashed arrow from app icon (left) to Applications folder (right)
+arrow_color = QColor("#8E95A2")
+pen = QPen(arrow_color, 3.0, Qt.SolidLine, Qt.RoundCap, Qt.RoundJoin)
+painter.setPen(pen)
+painter.drawLine(QPointF(238, 165), QPointF(322, 165))
+
+head = QPainterPath()
+head.moveTo(311, 155)
+head.lineTo(324, 165)
+head.lineTo(311, 175)
+painter.drawPath(head)
+
+# Subtle hint text at the bottom
+font = QFont("Helvetica Neue", 12)
+painter.setFont(font)
+painter.setPen(QColor("#6E7681"))
+painter.drawText(
+    QRectF(0, 295, width, 30),
+    Qt.AlignCenter,
+    "Drag ManageSieve GUI to Applications to install",
+)
+painter.end()
+
+if not image.save(sys.argv[1], "PNG"):
+    raise SystemExit("Failed to save DMG background image")
+EOF
+
+hdiutil create \
+    -volname "$volume_name" \
+    -srcfolder "$dmg_root" \
+    -ov \
+    -format UDRW \
+    -fs HFS+ \
+    "$rw_dmg"
+
+device=""
+cleanup_mount() {
+    if [[ -n "$device" ]]; then
+        hdiutil detach "$device" -quiet >/dev/null 2>&1 || hdiutil detach "$device" -force -quiet >/dev/null 2>&1 || true
+    fi
+}
+trap cleanup_mount EXIT
+
+attach_output="$(hdiutil attach -readwrite -noverify -noautoopen -mountpoint "$mount_dir" "$rw_dmg")"
+device="$(printf '%s\n' "$attach_output" | awk 'NR==1 {print $1}')"
+
+if command -v osascript >/dev/null 2>&1; then
+    osascript <<EOF || echo "Warning: Finder layout customization skipped (headless environment?)." >&2
+tell application "Finder"
+    set dmgFolder to (POSIX file "$mount_dir") as alias
+    tell folder dmgFolder
+        open
+        set current view of container window to icon view
+        set toolbar visible of container window to false
+        set statusbar visible of container window to false
+        set the bounds of container window to {200, 120, 760, 480}
+        set viewOptions to the icon view options of container window
+        set arrangement of viewOptions to not arranged
+        set icon size of viewOptions to 104
+        set text size of viewOptions to 13
+        try
+            set background picture of viewOptions to file ".background:background.png"
+        end try
+        set position of item "ManageSieve GUI.app" of container window to {155, 165}
+        set position of item "Applications" of container window to {405, 165}
+        close
+        open
+        update without registering applications
+        delay 1
+        close
+    end tell
+end tell
+EOF
+fi
+
+sync
+hdiutil detach "$device" -quiet || hdiutil detach "$device" -force -quiet
+device=""
+
+hdiutil convert "$rw_dmg" -format UDZO -imagekey zlib-level=9 -ov -o "$artifact"
+rm -f "$rw_dmg"
 echo "Built $artifact"
