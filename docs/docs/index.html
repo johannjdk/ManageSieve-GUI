@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ManageSieve GUI - Documentation</title>
+  <link rel="icon" type="image/png" href="../assets/managesieve-gui.png">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <div id="page">
+    <div id="header">
+      <img src="../assets/managesieve-gui.png" alt="ManageSieve GUI logo" width="48" height="48">
+      <div>
+        <h1>ManageSieve GUI</h1>
+        <p>Lightweight native Qt desktop client for ManageSieve</p>
+      </div>
+    </div>
+
+    <div id="nav">
+      <a href="../index.html">Download</a>
+      <a href="../features.html">Features</a>
+      <a href="../screenshots.html">Screenshots</a>
+      <a href="../install.html">Installation</a>
+      <a href="index.html" class="active">Documentation</a>
+      <a href="https://github.com/johannjdk/ManageSieve-GUI">GitHub Repository</a>
+    </div>
+
+    <div class="subnav">
+      <a href="index.html" class="active">Overview &amp; Quick Start</a>
+      <a href="connections.html">Connections &amp; Auth</a>
+      <a href="editor.html">Editor &amp; Scripts</a>
+      <a href="rule-builder.html">Visual Rule Builder</a>
+      <a href="reference.html">Reference &amp; Troubleshooting</a>
+    </div>
+
+    <div id="content">
+      <h2>Documentation (v{{VERSION}})</h2>
+      <p>
+        ManageSieve GUI is a native Qt (PySide6) desktop client for managing server-side
+        <strong>Sieve</strong> mail filter scripts over the <strong>ManageSieve</strong> protocol
+        (RFC 5804). It uses a direct standard-library TCP/TLS socket client with non-blocking
+        background workers so the interface stays responsive while talking to mail servers.
+      </p>
+
+      <div class="doc-grid">
+        <div class="doc-card">
+          <h3><a href="connections.html">1. Connections &amp; Auth</a></h3>
+          <p>TLS modes (STARTTLS, Direct TLS, Plain), client certificates, all 5 SASL mechanisms, profiles, and OS keyring storage.</p>
+        </div>
+        <div class="doc-card">
+          <h3><a href="editor.html">2. Editor &amp; Scripts</a></h3>
+          <p>Managing server scripts, quota checks, syntax validation, diff view, editor features, templates, and syntax highlighting.</p>
+        </div>
+        <div class="doc-card">
+          <h3><a href="rule-builder.html">3. Visual Rule Builder</a></h3>
+          <p>Building filter rules without memorizing Sieve syntax, automatic <code>require</code> insertion, and practical rule examples.</p>
+        </div>
+        <div class="doc-card">
+          <h3><a href="reference.html">4. Reference &amp; Troubleshooting</a></h3>
+          <p>Complete keyboard shortcut list, RFC 5804 commands, settings storage paths, and common error solutions.</p>
+        </div>
+      </div>
+
+      <h2>Quick Start</h2>
+      <ol>
+        <li>
+          <strong>Launch ManageSieve GUI</strong> from your Applications menu, Start Menu, or via
+          <code>managesieve-gui</code> / <code>python3 run_managesieve.py</code>.
+        </li>
+        <li>
+          <strong>Open the connection dialog</strong> by clicking <em>Connect to Server...</em> on the
+          welcome screen, pressing <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd>, or selecting
+          <code>File -&gt; Connect...</code>.
+        </li>
+        <li>
+          <strong>Enter your mail server details</strong>:
+          <ul>
+            <li><strong>Host</strong>: your ManageSieve server hostname (e.g. <code>mail.example.com</code>).</li>
+            <li><strong>Port</strong>: <code>4190</code> (the standard ManageSieve port).</li>
+            <li><strong>Security</strong>: keep <code>STARTTLS (Recommended)</code> unless your server requires Direct TLS.</li>
+            <li><strong>Username &amp; Password / Token</strong>: your mailbox credentials (or OAuth bearer token when using <code>OAUTHBEARER</code> / <code>XOAUTH2</code>).</li>
+          </ul>
+        </li>
+        <li>
+          <strong>Save or connect</strong>: click <em>Save Profile</em> to store the settings for later
+          (optionally saving the password in your system keyring), then click <em>Connect</em>.
+        </li>
+        <li>
+          <strong>Manage your Sieve scripts</strong>:
+          <ul>
+            <li>Select an existing script from the left <strong>Server Scripts</strong> list, or click <em>New Script...</em> to create one.</li>
+            <li>Edit the script directly or press <kbd>Ctrl</kbd>+<kbd>B</kbd> to insert a rule with the <strong>Visual Rule Builder</strong>.</li>
+            <li>Click <em>Check Syntax</em> (<kbd>Ctrl</kbd>+<kbd>K</kbd>) to validate against the server without saving.</li>
+            <li>Click <em>Save to Server</em> (<kbd>Ctrl</kbd>+<kbd>S</kbd>) to check quota and upload the script.</li>
+            <li>Select the script and click <em>Set Active</em> so the mail server executes it for incoming mail.</li>
+          </ul>
+        </li>
+      </ol>
+
+      <h2>Window Layout</h2>
+      <p>Each connected server opens in its own closable, movable tab inside the main window (default size <code>1040x680</code>, geometry and splitter positions are remembered across restarts):</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Area</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Server Scripts</strong> (left pane)</td>
+            <td>Lists all Sieve scripts stored on the server. The active script is shown in <strong>bold</strong> with an <code>[active]</code> suffix. Right-click any entry for quick actions.</td>
+          </tr>
+          <tr>
+            <td><strong>Script Editor</strong> (top-right pane)</td>
+            <td>Code editor with line numbers, current-line highlight, bracket matching, syntax highlighting, auto-indentation, inline find/replace, and server diagnostic line highlighting.</td>
+          </tr>
+          <tr>
+            <td><strong>Server Output Log</strong> (bottom-right pane)</td>
+            <td>Read-only chronological log (up to 500 lines) showing connection events, uploads, validation results, active script changes, and server errors.</td>
+          </tr>
+          <tr>
+            <td><strong>Status Bar</strong> (bottom)</td>
+            <td>Displays connection identity (<code>Connected: user@host:port</code> or <code>Disconnected</code>), unsaved state (<code>Modified</code>), and cursor position (<code>Ln X, Col Y</code>).</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="callout">
+        <strong>Note on Active Scripts:</strong> On a ManageSieve server, at most <strong>one</strong> script can be active at a time (or none if you run <code>Script -&gt; Deactivate All</code>). Many setups keep a single main script active and organize rules inside it.
+      </div>
+    </div>
+
+    <div id="footer">
+      ManageSieve GUI - MIT License -
+      <a href="https://github.com/johannjdk/ManageSieve-GUI">github.com/johannjdk/ManageSieve-GUI</a>
+    </div>
+  </div>
+</body>
+</html>

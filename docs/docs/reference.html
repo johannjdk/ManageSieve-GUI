@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ManageSieve GUI - Reference &amp; Troubleshooting</title>
+  <link rel="icon" type="image/png" href="../assets/managesieve-gui.png">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <div id="page">
+    <div id="header">
+      <img src="../assets/managesieve-gui.png" alt="ManageSieve GUI logo" width="48" height="48">
+      <div>
+        <h1>ManageSieve GUI</h1>
+        <p>Lightweight native Qt desktop client for ManageSieve</p>
+      </div>
+    </div>
+
+    <div id="nav">
+      <a href="../index.html">Download</a>
+      <a href="../features.html">Features</a>
+      <a href="../screenshots.html">Screenshots</a>
+      <a href="../install.html">Installation</a>
+      <a href="index.html" class="active">Documentation</a>
+      <a href="https://github.com/johannjdk/ManageSieve-GUI">GitHub Repository</a>
+    </div>
+
+    <div class="subnav">
+      <a href="index.html">Overview &amp; Quick Start</a>
+      <a href="connections.html">Connections &amp; Auth</a>
+      <a href="editor.html">Editor &amp; Scripts</a>
+      <a href="rule-builder.html">Visual Rule Builder</a>
+      <a href="reference.html" class="active">Reference &amp; Troubleshooting</a>
+    </div>
+
+    <div id="content">
+      <h2>Keyboard Shortcuts</h2>
+      <p>On macOS, Qt maps <kbd>Ctrl</kbd> in standard shortcuts to <kbd>Cmd</kbd> automatically.</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Shortcut</th>
+            <th>Action</th>
+            <th>Menu</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd></td><td>Connect to server</td><td><code>File -&gt; Connect...</code></td></tr>
+          <tr><td>Standard Close (<kbd>Ctrl</kbd>+<kbd>W</kbd>)</td><td>Close current server tab</td><td><code>File -&gt; Close Tab</code></td></tr>
+          <tr><td>Standard New (<kbd>Ctrl</kbd>+<kbd>N</kbd>)</td><td>Create new Sieve script</td><td><code>File -&gt; New Script...</code></td></tr>
+          <tr><td>Standard Save (<kbd>Ctrl</kbd>+<kbd>S</kbd>)</td><td>Save current script to server</td><td><code>File -&gt; Save to Server</code></td></tr>
+          <tr><td><kbd>F5</kbd></td><td>Reload selected script from server</td><td><code>File -&gt; Reload Script</code></td></tr>
+          <tr><td>Standard Find (<kbd>Ctrl</kbd>+<kbd>F</kbd>)</td><td>Open inline Find / Replace bar</td><td><code>Edit -&gt; Find / Replace...</code></td></tr>
+          <tr><td><kbd>Ctrl</kbd>+<kbd>/</kbd></td><td>Toggle <code># </code> comments on selected lines</td><td><code>Edit -&gt; Toggle Comment</code></td></tr>
+          <tr><td><kbd>Ctrl</kbd>+<kbd>B</kbd></td><td>Open Visual Rule Builder</td><td><code>Edit -&gt; Rule Builder...</code></td></tr>
+          <tr><td><kbd>Ctrl</kbd>+<kbd>K</kbd></td><td>Check script syntax on server</td><td><code>Script -&gt; Check Syntax</code></td></tr>
+          <tr><td><kbd>Ctrl</kbd>+<kbd>D</kbd></td><td>Compare local edits with server copy</td><td><code>Script -&gt; Compare with Server...</code></td></tr>
+          <tr><td><kbd>Del</kbd></td><td>Delete selected script</td><td><code>Script -&gt; Delete</code></td></tr>
+          <tr><td><kbd>Ctrl</kbd>+<kbd>R</kbd></td><td>Refresh script list from server</td><td><code>Server -&gt; Refresh</code></td></tr>
+          <tr><td>Standard Quit (<kbd>Ctrl</kbd>+<kbd>Q</kbd>)</td><td>Quit ManageSieve GUI</td><td><code>File -&gt; Quit</code></td></tr>
+        </tbody>
+      </table>
+
+      <h2>Supported ManageSieve Protocol Commands (RFC 5804)</h2>
+      <p>
+        Use <code>Server -&gt; Server Capabilities...</code> to inspect the raw capability key/value
+        table reported by your server (including <code>IMPLEMENTATION</code>, <code>SIEVE</code>
+        extensions, <code>SASL</code> mechanisms, <code>NOTIFY</code> methods, <code>VERSION</code>,
+        and <code>MAXREDIRECTS</code>).
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th>Command</th>
+            <th>Used For</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><code>CAPABILITY</code></td><td>Reading supported Sieve extensions and SASL mechanisms</td></tr>
+          <tr><td><code>STARTTLS</code></td><td>Upgrading a plain TCP connection to TLS</td></tr>
+          <tr><td><code>AUTHENTICATE</code></td><td>SASL login (<code>PLAIN</code>, <code>LOGIN</code>, <code>EXTERNAL</code>, <code>OAUTHBEARER</code>, <code>XOAUTH2</code>)</td></tr>
+          <tr><td><code>LISTSCRIPTS</code></td><td>Listing scripts and detecting the <code>ACTIVE</code> script</td></tr>
+          <tr><td><code>GETSCRIPT</code></td><td>Downloading script contents for editing or diffing</td></tr>
+          <tr><td><code>PUTSCRIPT</code></td><td>Uploading scripts (using non-synchronizing <code>{N+}</code> literals)</td></tr>
+          <tr><td><code>CHECKSCRIPT</code></td><td>Validating Sieve syntax and extensions server-side</td></tr>
+          <tr><td><code>SETACTIVE</code></td><td>Activating a script or deactivating all (<code>SETACTIVE ""</code>)</td></tr>
+          <tr><td><code>DELETESCRIPT</code></td><td>Deleting a script from the server</td></tr>
+          <tr><td><code>RENAMESCRIPT</code></td><td>Renaming a script on the server</td></tr>
+          <tr><td><code>HAVESPACE</code></td><td>Checking script size against server quota before uploading</td></tr>
+          <tr><td><code>NOOP</code></td><td>Idle keep-alive every 120 seconds</td></tr>
+          <tr><td><code>LOGOUT</code></td><td>Closing the session cleanly when closing a tab</td></tr>
+        </tbody>
+      </table>
+
+      <h2>Configuration &amp; Secret Storage</h2>
+      <p>
+        ManageSieve GUI stores non-secret settings (saved connection profiles, last selected profile,
+        window geometry, and splitter positions) via Qt <code>QSettings</code> under organization
+        <code>johannjdk</code> and application <code>ManageSieve GUI</code>:
+      </p>
+      <ul>
+        <li><strong>Linux</strong>: <code>~/.config/johannjdk/ManageSieve GUI.conf</code></li>
+        <li><strong>macOS</strong>: <code>~/Library/Preferences/com.johannjdk.ManageSieve GUI.plist</code></li>
+        <li><strong>Windows</strong>: Registry under <code>HKEY_CURRENT_USER\Software\johannjdk\ManageSieve GUI</code></li>
+      </ul>
+      <p>
+        Passwords and OAuth tokens are stored separately in the OS keyring under service
+        <code>managesieve-gui</code> (via Python <code>keyring</code>, or <code>secret-tool</code> on Linux).
+      </p>
+
+      <h2>Troubleshooting</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Symptom / Error</th>
+            <th>Cause &amp; Fix</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Server does not advertise STARTTLS</strong></td>
+            <td>The server requires implicit TLS or runs on a different port. Switch <em>Security</em> to <code>Direct TLS</code> or verify port <code>4190</code>.</td>
+          </tr>
+          <tr>
+            <td><strong>TLS certificate verification failed</strong></td>
+            <td>The server uses a self-signed certificate or the hostname does not match <em>Host</em>. Use the server's real FQDN, or uncheck <em>Verify TLS certificate</em> for testing.</td>
+          </tr>
+          <tr>
+            <td><strong>Authentication failed (NO / SASL)</strong></td>
+            <td>Verify username, password/token, and whether the server allows your chosen SASL method. Try <code>Auth Method: Auto</code> or check <code>Server -&gt; Server Capabilities...</code>.</td>
+          </tr>
+          <tr>
+            <td><strong><code>QUOTA</code> error on Save</strong></td>
+            <td><code>HAVESPACE</code> reported insufficient server storage for the script size. Remove unused scripts or shorten the script.</td>
+          </tr>
+          <tr>
+            <td><strong>Extension not supported in <code>require</code></strong></td>
+            <td>Your mail server does not enable that Sieve extension (for example <code>regex</code> or <code>subaddress</code>). Check <code>SIEVE</code> in <code>Server -&gt; Server Capabilities...</code>.</td>
+          </tr>
+          <tr>
+            <td><strong>Keyring checkbox disabled</strong></td>
+            <td>Neither Python <code>keyring</code> nor <code>secret-tool</code> was found on the system. On Linux, install <code>libsecret-tools</code> (or <code>python3-keyring</code>).</td>
+          </tr>
+          <tr>
+            <td><strong>Connection closed (<code>BYE</code>) or timeout</strong></td>
+            <td>ManageSieve GUI uses a 15-second socket timeout. Check firewall rules for port <code>4190</code>, or use <code>Server -&gt; Refresh</code> / reconnect if the server dropped the socket.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div id="footer">
+      ManageSieve GUI - MIT License -
+      <a href="https://github.com/johannjdk/ManageSieve-GUI">github.com/johannjdk/ManageSieve-GUI</a>
+    </div>
+  </div>
+</body>
+</html>
