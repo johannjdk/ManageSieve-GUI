@@ -31,169 +31,162 @@
       <a href="connections.html" class="active">Connections &amp; Auth</a>
       <a href="editor.html">Editor &amp; Scripts</a>
       <a href="rule-builder.html">Visual Rule Builder</a>
-      <a href="reference.html">Reference &amp; Troubleshooting</a>
+      <a href="reference.html">Shortcuts &amp; Troubleshooting</a>
     </div>
 
     <div id="content">
-      <h2>Connection Dialog &amp; Multi-Server Tabs</h2>
+      <h2>Connecting to Mail Servers</h2>
       <p>
-        Open the connection manager via <code>File -&gt; Connect...</code> (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd>)
-        or the <em>Connect...</em> toolbar button. You can open multiple tabs simultaneously to manage
-        different mail servers or different user accounts side by side.
+        Open the connection dialog via <code>File -&gt; Connect...</code> (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd>)
+        or the <em>Connect...</em> toolbar button. Each connection opens in its own tab, allowing
+        you to manage multiple servers or mailboxes side by side.
       </p>
       <p>
-        Each connection runs with a <code>15.0</code> second socket timeout and sends a
-        <code>NOOP</code> keep-alive command every <strong>120 seconds</strong> while idle so servers
-        do not drop inactive sessions.
+        While a tab stays open and idle, ManageSieve GUI periodically keeps the session alive so
+        servers do not disconnect you while you are editing a script.
       </p>
 
-      <h2>Connection Fields</h2>
+      <h2>Connection Settings</h2>
       <table>
         <thead>
           <tr>
             <th>Field</th>
             <th>Default</th>
-            <th>Details</th>
+            <th>Description</th>
           </tr>
         </thead>
         <tbody>
           <tr>
             <td><strong>Profile Name</strong></td>
             <td>Auto-filled from Host</td>
-            <td>Friendly label shown in the Saved Profiles list and tab title.</td>
+            <td>A name for this connection (for example <code>Work Mail</code>). Shown in the Saved Profiles list and as the tab title.</td>
           </tr>
           <tr>
             <td><strong>Host</strong></td>
             <td><em>required</em></td>
-            <td>Server hostname or IP address (used for TLS SNI and hostname verification).</td>
+            <td>Hostname or IP address of your ManageSieve server.</td>
           </tr>
           <tr>
             <td><strong>Port</strong></td>
             <td><code>4190</code></td>
-            <td>TCP port (<code>1</code>–<code>65535</code>). Standard ManageSieve port is <code>4190</code>.</td>
+            <td>Server port. Standard ManageSieve servers listen on port <code>4190</code>.</td>
           </tr>
           <tr>
             <td><strong>Security</strong></td>
             <td><code>STARTTLS (Recommended)</code></td>
-            <td>Selects TLS negotiation mode (see below).</td>
+            <td>How the connection is encrypted (see below).</td>
           </tr>
           <tr>
             <td><strong>Verify TLS certificate</strong></td>
             <td>Checked</td>
-            <td>Validates the server certificate against system CAs and checks the hostname. Disabled when Security is <code>Plain</code>.</td>
+            <td>Checks that the server's certificate is trusted and matches the hostname.</td>
           </tr>
           <tr>
             <td><strong>Auth Method</strong></td>
             <td><code>Auto</code></td>
-            <td>Selects the SASL authentication mechanism (see below).</td>
+            <td>Sign-in method used to authenticate with the server.</td>
           </tr>
           <tr>
             <td><strong>Client Cert</strong></td>
             <td>Empty</td>
-            <td>Optional path to a <code>.pem</code> or <code>.crt</code> client certificate file (with private key) for TLS mutual authentication / <code>EXTERNAL</code> auth.</td>
+            <td>Optional <code>.pem</code> or <code>.crt</code> client certificate file if your server requires certificate-based authentication.</td>
           </tr>
           <tr>
             <td><strong>Username</strong></td>
             <td><em>required</em></td>
-            <td>Account username / authorization identity.</td>
+            <td>Your mailbox username (often your full email address).</td>
           </tr>
           <tr>
             <td><strong>Password / Token</strong></td>
             <td><em>required except EXTERNAL</em></td>
-            <td>Mailbox password or OAuth2 access token. Disabled when <code>Auth Method</code> is <code>EXTERNAL</code>.</td>
+            <td>Your mailbox password, or an OAuth access token when using OAuth login.</td>
           </tr>
           <tr>
             <td><strong>Save password in system keyring</strong></td>
             <td>Unchecked</td>
-            <td>Stores the password/token securely in the OS keyring instead of plain-text config files.</td>
+            <td>Stores your password or token securely in your operating system's password manager so you do not have to re-enter it.</td>
           </tr>
         </tbody>
       </table>
 
-      <h2>TLS Security Modes</h2>
+      <h2>Encryption Options (Security)</h2>
       <table>
         <thead>
           <tr>
-            <th>Mode</th>
-            <th>Behavior</th>
+            <th>Option</th>
+            <th>When to use it</th>
           </tr>
         </thead>
         <tbody>
           <tr>
             <td><code>STARTTLS (Recommended)</code></td>
-            <td>Connects over TCP, reads initial server capabilities, verifies that <code>STARTTLS</code> is advertised, sends <code>STARTTLS</code>, upgrades the socket to TLS, and re-reads post-TLS capabilities.</td>
+            <td>Use this for standard ManageSieve servers on port <code>4190</code>. The connection starts normally and immediately upgrades to an encrypted TLS session before sending your login details.</td>
           </tr>
           <tr>
             <td><code>Direct TLS</code></td>
-            <td>Wraps the TCP socket in TLS immediately upon connecting (before reading the server greeting). Useful for servers or proxies terminating implicit TLS on a dedicated port.</td>
+            <td>Use this if your server or proxy expects an encrypted TLS connection right from the first byte (implicit TLS).</td>
           </tr>
           <tr>
             <td><code>Plain (Unencrypted)</code></td>
-            <td>Connects without encryption. Disables <em>Verify TLS certificate</em> and <em>Client Cert</em>. Only use on trusted loopback or VPN links.</td>
+            <td>Connects without encryption. Only use this on trusted local networks or inside a secure tunnel. Certificate verification and client certificates are disabled in this mode.</td>
           </tr>
         </tbody>
       </table>
 
       <div class="callout callout-warn">
-        <strong>Security Warning:</strong> Unchecking <em>Verify TLS certificate</em> disables both certificate chain validation (<code>CERT_NONE</code>) and hostname checks. Only disable this temporarily for self-signed test servers.
+        <strong>Security Tip:</strong> Keep <em>Verify TLS certificate</em> enabled whenever possible. Only uncheck it temporarily if you are connecting to an internal or test server with a self-signed certificate.
       </div>
 
-      <h2>SASL Authentication Mechanisms</h2>
-      <p>After TLS negotiation, ManageSieve GUI authenticates and immediately refreshes the server <code>CAPABILITY</code> list:</p>
+      <h2>Sign-In Methods (Auth Method)</h2>
       <table>
         <thead>
           <tr>
             <th>Method</th>
-            <th>Protocol Flow &amp; Use Case</th>
+            <th>When to use it</th>
           </tr>
         </thead>
         <tbody>
           <tr>
             <td><code>Auto</code></td>
-            <td>Inspects the server's advertised <code>SASL</code> capabilities and picks the first supported mechanism in this order: <code>PLAIN</code>, <code>LOGIN</code>, <code>EXTERNAL</code>, <code>OAUTHBEARER</code>, <code>XOAUTH2</code>. Falls back to <code>PLAIN</code> if the server advertises no <code>SASL</code> list.</td>
+            <td>Recommended for almost all servers. Automatically picks the best sign-in method advertised by your server.</td>
           </tr>
           <tr>
             <td><code>PLAIN</code></td>
-            <td>Sends Base64-encoded <code>\0username\0password</code> in a single <code>AUTHENTICATE "PLAIN"</code> step.</td>
+            <td>Standard username + password sign-in over an encrypted connection.</td>
           </tr>
           <tr>
             <td><code>LOGIN</code></td>
-            <td>Two-step challenge/response: sends Base64-encoded username, then Base64-encoded password upon server continuation.</td>
+            <td>Alternative username + password sign-in required by some older mail servers.</td>
           </tr>
           <tr>
             <td><code>EXTERNAL (Client Cert)</code></td>
-            <td>Sends Base64-encoded username with no password; authentication relies on the TLS client certificate configured in <strong>Client Cert</strong>.</td>
+            <td>Signs in using the TLS client certificate selected in <strong>Client Cert</strong> instead of a password. The password field is disabled in this mode.</td>
           </tr>
           <tr>
             <td><code>OAUTHBEARER</code></td>
-            <td>RFC 7628 OAuth 2.0 bearer token flow: sends <code>n,a={username},\x01auth=Bearer {token}\x01\x01</code>. Paste the access token into <em>Password / Token</em>.</td>
+            <td>Modern OAuth 2.0 sign-in. Enter your username and paste your OAuth access token into the <em>Password / Token</em> field.</td>
           </tr>
           <tr>
             <td><code>XOAUTH2</code></td>
-            <td>Legacy OAuth 2.0 flow: sends <code>user={username}\x01auth=Bearer {token}\x01\x01</code>. Paste the access token into <em>Password / Token</em>.</td>
+            <td>Legacy OAuth 2.0 sign-in used by providers that support XOAUTH2. Enter your username and paste your access token into <em>Password / Token</em>.</td>
           </tr>
         </tbody>
       </table>
 
-      <h2>Saved Profiles &amp; Keyring Password Storage</h2>
+      <h2>Saved Profiles &amp; Password Storage</h2>
       <p>
-        Profiles are stored via Qt's <code>QSettings</code> (all fields except the password). When
-        you select a profile in the left list, its saved details are loaded automatically and the last
-        used profile is pre-selected the next time you open the dialog.
-      </p>
-      <p>
-        Passwords are <strong>never</strong> written into <code>QSettings</code>. When
-        <em>Save password in system keyring</em> is checked, ManageSieve GUI stores secrets under
-        service <code>managesieve-gui</code> with account key <code>{profile_name}|{username}@{host}</code>:
+        The left side of the connection dialog lists your <strong>Saved Profiles</strong>:
       </p>
       <ul>
-        <li><strong>Python <code>keyring</code> package</strong> (primary): delegates to macOS Keychain, Windows Credential Manager, or Linux Secret Service.</li>
-        <li><strong><code>secret-tool</code> CLI fallback</strong> (Linux): if Python <code>keyring</code> is unavailable, ManageSieve GUI uses <code>secret-tool</code> (libsecret) if installed on <code>PATH</code>.</li>
-        <li>If neither backend is available, the keyring checkbox is disabled with an explanatory tooltip.</li>
+        <li>Click <strong>New</strong> to clear the form and create a fresh profile.</li>
+        <li>Click <strong>Save Profile</strong> to store your settings. Your most recently used profile is automatically selected the next time you open the dialog.</li>
+        <li>Click <strong>Delete</strong> to remove a saved profile along with any password stored for it.</li>
       </ul>
       <p>
-        Deleting a profile via the <em>Delete</em> button removes both the profile entry and any
-        stored secret for that profile from the keyring.
+        Passwords are never written into plain-text settings files. When <em>Save password in system keyring</em>
+        is checked, ManageSieve GUI stores your password in your system's native keyring (macOS Keychain,
+        Windows Credential Manager, or the Linux Secret Service). If no keyring service is available on
+        your system, the checkbox is disabled.
       </p>
     </div>
 

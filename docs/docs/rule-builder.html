@@ -31,91 +31,87 @@
       <a href="connections.html">Connections &amp; Auth</a>
       <a href="editor.html">Editor &amp; Scripts</a>
       <a href="rule-builder.html" class="active">Visual Rule Builder</a>
-      <a href="reference.html">Reference &amp; Troubleshooting</a>
+      <a href="reference.html">Shortcuts &amp; Troubleshooting</a>
     </div>
 
     <div id="content">
       <h2>Overview</h2>
       <p>
         Open the <strong>Visual Rule Builder</strong> via <code>Edit -&gt; Rule Builder...</code> or
-        <kbd>Ctrl</kbd>+<kbd>B</kbd>. It lets you compose Sieve filter rules visually with a live
-        code preview and inserts the generated rule at the cursor position in your active script.
+        by pressing <kbd>Ctrl</kbd>+<kbd>B</kbd>. It lets you create filter rules using simple
+        dropdowns and text fields, shows a live preview of the generated Sieve code, and inserts the
+        finished rule at your cursor position.
       </p>
 
-      <h2>Automatic <code>require</code> Detection</h2>
+      <h2>Automatic <code>require</code> Management</h2>
       <p>
-        When you click <em>Insert Rule</em>, ManageSieve GUI checks which Sieve extensions your rule
-        needs (<code>fileinto</code>, <code>reject</code>, <code>vacation</code>, <code>regex</code>)
-        and compares them against the current script text. Any missing extension is automatically
-        prepended at the top of the script as <code>require [...];</code> before inserting the rule.
+        Many Sieve features (such as moving messages into folders or sending vacation replies) need
+        a <code>require [...]</code> line at the top of the script. When you click <em>Insert Rule</em>,
+        ManageSieve GUI checks what your new rule needs and automatically adds any missing extensions
+        (<code>fileinto</code>, <code>reject</code>, <code>vacation</code>, <code>regex</code>)
+        at the top of your script.
       </p>
 
-      <h2>1. Rule Name &amp; Condition Matching</h2>
+      <h2>1. Rule Name &amp; Matching</h2>
       <ul>
-        <li><strong>Rule Name</strong>: optional comment added above the rule (e.g. <code># Rule: Newsletters</code>).</li>
+        <li><strong>Rule Name</strong>: optional label added as a comment above the rule (for example <code># Rule: Newsletters</code>) to keep large scripts organized.</li>
         <li><strong>Matching</strong>:
           <ul>
-            <li><code>Match all conditions (AND)</code>: wraps multiple conditions in <code>allof (...)</code>.</li>
-            <li><code>Match any condition (OR)</code>: wraps multiple conditions in <code>anyof (...)</code>.</li>
-            <li>When only one condition is present, no <code>allof</code>/<code>anyof</code> wrapper is emitted.</li>
+            <li><code>Match all conditions (AND)</code>: every condition must match for the rule to trigger.</li>
+            <li><code>Match any condition (OR)</code>: at least one condition must match for the rule to trigger.</li>
           </ul>
         </li>
       </ul>
 
       <h2>2. Conditions</h2>
-      <p>Click <em>Add Condition</em> to combine as many conditions as needed (each row has a <em>Remove</em> button).</p>
+      <p>Click <em>Add Condition</em> to add more conditions, or <em>Remove</em> to delete one.</p>
       <table>
         <thead>
           <tr>
             <th>Field</th>
-            <th>Generated Sieve Test</th>
+            <th>What it checks</th>
           </tr>
         </thead>
         <tbody>
           <tr>
             <td><code>From</code>, <code>To</code>, <code>Cc</code></td>
-            <td><code>address &lt;operator&gt; "&lt;field&gt;" "&lt;value&gt;"</code> (matches email address parts properly)</td>
+            <td>Matches email addresses in the sender or recipient headers.</td>
           </tr>
           <tr>
             <td><code>Subject</code>, <code>List-Id</code>, <code>X-Spam-Flag</code></td>
-            <td><code>header &lt;operator&gt; "&lt;field&gt;" "&lt;value&gt;"</code></td>
+            <td>Matches the text of those common message headers.</td>
           </tr>
           <tr>
             <td><code>Custom Header</code></td>
-            <td>Reveals a custom header input field (defaults to <code>X-Custom</code>) and emits a <code>header</code> test</td>
+            <td>Lets you type any custom header name (for example <code>X-Mailing-List</code> or <code>Reply-To</code>).</td>
           </tr>
         </tbody>
       </table>
 
-      <h3>Operators</h3>
+      <h3>Comparison Operators</h3>
       <table>
         <thead>
           <tr>
             <th>Operator</th>
-            <th>Sieve Comparator Tag</th>
-            <th>Notes</th>
+            <th>How it matches</th>
           </tr>
         </thead>
         <tbody>
           <tr>
             <td><code>contains</code></td>
-            <td><code>:contains</code></td>
-            <td>Case-insensitive substring match.</td>
+            <td>Matches if the text appears anywhere in the header or address.</td>
           </tr>
           <tr>
             <td><code>equals</code></td>
-            <td><code>:is</code></td>
-            <td>Exact string match.</td>
+            <td>Matches only if the value is an exact match.</td>
           </tr>
           <tr>
             <td><code>matches wildcard</code></td>
-            <td><code>:matches</code></td>
-            <td>Supports <code>*</code> (any characters) and <code>?</code> (single character).</td>
+            <td>Supports <code>*</code> (any characters) and <code>?</code> (one character), e.g. <code>*@example.com</code>.</td>
           </tr>
           <tr>
             <td><code>matches regex</code></td>
-            <td><code>:regex</code></td>
-            <td>Regular expression match; automatically requires the <code>regex</code> extension.</td>
+            <td>Matches using a regular expression (automatically enables the <code>regex</code> extension).</td>
           </tr>
         </tbody>
       </table>
@@ -126,46 +122,46 @@
           <tr>
             <th>Action</th>
             <th>Options</th>
-            <th>Generated Sieve Code &amp; Extensions</th>
+            <th>What it does</th>
           </tr>
         </thead>
         <tbody>
           <tr>
             <td><strong>Move to folder (fileinto)</strong></td>
             <td>Target Folder (default <code>Archive</code>)</td>
-            <td><code>fileinto "&lt;folder&gt;";</code> (requires <code>fileinto</code>)</td>
+            <td>Files matching messages directly into the specified folder.</td>
           </tr>
           <tr>
             <td><strong>Forward to address (redirect)</strong></td>
             <td>Forward To address + <em>Keep a copy in Inbox</em></td>
-            <td><code>redirect "&lt;addr&gt;";</code> plus optional <code>keep;</code></td>
+            <td>Forwards the message to another email address, optionally keeping a local copy.</td>
           </tr>
           <tr>
             <td><strong>Discard message</strong></td>
             <td><em>none</em></td>
-            <td><code>discard;</code> (silently drops the message)</td>
+            <td>Silently deletes matching messages without notifying the sender.</td>
           </tr>
           <tr>
             <td><strong>Reject with message</strong></td>
             <td>Rejection Text</td>
-            <td><code>reject "&lt;text&gt;";</code> (requires <code>reject</code>)</td>
+            <td>Refuses the message and sends your custom rejection text back to the sender.</td>
           </tr>
           <tr>
             <td><strong>Out-of-Office Vacation</strong></td>
             <td>Reply Interval (<code>1</code>–<code>365</code> days, default <code>7</code>), Subject, Message</td>
-            <td><code>vacation :days &lt;N&gt; :subject "..." "...";</code> (requires <code>vacation</code>; disables <em>Stop processing further rules</em>)</td>
+            <td>Sends an automatic out-of-office reply while avoiding repeated replies to the same sender within the chosen interval.</td>
           </tr>
         </tbody>
       </table>
 
       <p>
-        The <strong>Stop processing further rules</strong> checkbox is enabled by default for all
-        non-vacation actions and appends <code>stop;</code> inside the rule block so subsequent rules
-        do not also act on the same message.
+        The <strong>Stop processing further rules</strong> option is checked by default for all
+        actions except Vacation. When enabled, later rules in the same script will not run on a
+        message that already matched this rule.
       </p>
 
-      <h2>Example Output</h2>
-      <p>A rule matching <code>From contains news@</code> or <code>Subject contains [Digest]</code> and filing into <code>Newsletters</code> produces:</p>
+      <h2>Example Rule</h2>
+      <p>Matching <code>From contains news@</code> or <code>Subject contains [Digest]</code> and moving to <code>Newsletters</code> generates:</p>
       <pre><code># Rule: Newsletters
 if anyof (
     address :contains "from" "news@",

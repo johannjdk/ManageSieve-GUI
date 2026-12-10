@@ -31,104 +31,107 @@
       <a href="connections.html">Connections &amp; Auth</a>
       <a href="editor.html">Editor &amp; Scripts</a>
       <a href="rule-builder.html">Visual Rule Builder</a>
-      <a href="reference.html">Reference &amp; Troubleshooting</a>
+      <a href="reference.html">Shortcuts &amp; Troubleshooting</a>
     </div>
 
     <div id="content">
       <h2>Documentation (v{{VERSION}})</h2>
       <p>
-        ManageSieve GUI is a native Qt (PySide6) desktop client for managing server-side
-        <strong>Sieve</strong> mail filter scripts over the <strong>ManageSieve</strong> protocol
-        (RFC 5804). It uses a direct standard-library TCP/TLS socket client with non-blocking
-        background workers so the interface stays responsive while talking to mail servers.
+        ManageSieve GUI lets you create, edit, test, and activate server-side
+        <strong>Sieve</strong> mail filter scripts directly on your mail server. Because Sieve rules
+        run on the server before mail reaches your inbox, your filters work consistently across
+        every email client and mobile device you use.
       </p>
 
       <div class="doc-grid">
         <div class="doc-card">
           <h3><a href="connections.html">1. Connections &amp; Auth</a></h3>
-          <p>TLS modes (STARTTLS, Direct TLS, Plain), client certificates, all 5 SASL mechanisms, profiles, and OS keyring storage.</p>
+          <p>Connecting to one or more mail servers, choosing encryption, signing in with passwords, OAuth tokens, or certificates, and saving profiles.</p>
         </div>
         <div class="doc-card">
           <h3><a href="editor.html">2. Editor &amp; Scripts</a></h3>
-          <p>Managing server scripts, quota checks, syntax validation, diff view, editor features, templates, and syntax highlighting.</p>
+          <p>Managing scripts on the server, checking syntax before saving, comparing changes, using templates, and editing Sieve code.</p>
         </div>
         <div class="doc-card">
           <h3><a href="rule-builder.html">3. Visual Rule Builder</a></h3>
-          <p>Building filter rules without memorizing Sieve syntax, automatic <code>require</code> insertion, and practical rule examples.</p>
+          <p>Creating filter rules step by step without having to memorize Sieve syntax, including practical examples.</p>
         </div>
         <div class="doc-card">
-          <h3><a href="reference.html">4. Reference &amp; Troubleshooting</a></h3>
-          <p>Complete keyboard shortcut list, RFC 5804 commands, settings storage paths, and common error solutions.</p>
+          <h3><a href="reference.html">4. Shortcuts &amp; Troubleshooting</a></h3>
+          <p>All keyboard shortcuts, where profiles and passwords are stored, and solutions for common connection or script issues.</p>
         </div>
       </div>
 
       <h2>Quick Start</h2>
       <ol>
         <li>
-          <strong>Launch ManageSieve GUI</strong> from your Applications menu, Start Menu, or via
-          <code>managesieve-gui</code> / <code>python3 run_managesieve.py</code>.
+          <strong>Open ManageSieve GUI</strong> from your Applications menu, Start Menu, or terminal
+          (<code>managesieve-gui</code>).
         </li>
         <li>
           <strong>Open the connection dialog</strong> by clicking <em>Connect to Server...</em> on the
-          welcome screen, pressing <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd>, or selecting
+          start screen, pressing <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd>, or choosing
           <code>File -&gt; Connect...</code>.
         </li>
         <li>
           <strong>Enter your mail server details</strong>:
           <ul>
-            <li><strong>Host</strong>: your ManageSieve server hostname (e.g. <code>mail.example.com</code>).</li>
-            <li><strong>Port</strong>: <code>4190</code> (the standard ManageSieve port).</li>
-            <li><strong>Security</strong>: keep <code>STARTTLS (Recommended)</code> unless your server requires Direct TLS.</li>
-            <li><strong>Username &amp; Password / Token</strong>: your mailbox credentials (or OAuth bearer token when using <code>OAUTHBEARER</code> / <code>XOAUTH2</code>).</li>
+            <li><strong>Host</strong>: the address of your mail server (for example <code>mail.example.com</code>).</li>
+            <li><strong>Port</strong>: usually <code>4190</code> (the standard ManageSieve port).</li>
+            <li><strong>Security</strong>: leave on <code>STARTTLS (Recommended)</code> unless your provider specifies Direct TLS.</li>
+            <li><strong>Username &amp; Password / Token</strong>: your mailbox login (or access token if your server uses OAuth).</li>
           </ul>
         </li>
         <li>
-          <strong>Save or connect</strong>: click <em>Save Profile</em> to store the settings for later
-          (optionally saving the password in your system keyring), then click <em>Connect</em>.
+          <strong>Save and connect</strong>: click <em>Save Profile</em> if you want to reuse these
+          settings later, then click <em>Connect</em>.
         </li>
         <li>
-          <strong>Manage your Sieve scripts</strong>:
+          <strong>Create or edit your filter script</strong>:
           <ul>
-            <li>Select an existing script from the left <strong>Server Scripts</strong> list, or click <em>New Script...</em> to create one.</li>
-            <li>Edit the script directly or press <kbd>Ctrl</kbd>+<kbd>B</kbd> to insert a rule with the <strong>Visual Rule Builder</strong>.</li>
-            <li>Click <em>Check Syntax</em> (<kbd>Ctrl</kbd>+<kbd>K</kbd>) to validate against the server without saving.</li>
-            <li>Click <em>Save to Server</em> (<kbd>Ctrl</kbd>+<kbd>S</kbd>) to check quota and upload the script.</li>
-            <li>Select the script and click <em>Set Active</em> so the mail server executes it for incoming mail.</li>
+            <li>Pick an existing script from the <strong>Server Scripts</strong> list on the left, or click <em>New Script...</em> to start a new one.</li>
+            <li>Write rules in the editor or press <kbd>Ctrl</kbd>+<kbd>B</kbd> to build a rule visually with the <strong>Visual Rule Builder</strong>.</li>
+            <li>Click <em>Check Syntax</em> (<kbd>Ctrl</kbd>+<kbd>K</kbd>) to verify your script on the server before saving.</li>
+            <li>Click <em>Save to Server</em> (<kbd>Ctrl</kbd>+<kbd>S</kbd>) to upload your changes.</li>
+            <li>Click <em>Set Active</em> so your mail server applies the script to incoming messages.</li>
           </ul>
         </li>
       </ol>
 
-      <h2>Window Layout</h2>
-      <p>Each connected server opens in its own closable, movable tab inside the main window (default size <code>1040x680</code>, geometry and splitter positions are remembered across restarts):</p>
+      <h2>The Main Window</h2>
+      <p>
+        Each server connection opens in its own tab, so you can work on multiple mail accounts at the
+        same time. You can drag tabs to reorder them or close individual tabs when you are done.
+      </p>
       <table>
         <thead>
           <tr>
             <th>Area</th>
-            <th>Description</th>
+            <th>What it does</th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <td><strong>Server Scripts</strong> (left pane)</td>
-            <td>Lists all Sieve scripts stored on the server. The active script is shown in <strong>bold</strong> with an <code>[active]</code> suffix. Right-click any entry for quick actions.</td>
+            <td><strong>Server Scripts</strong> (left)</td>
+            <td>Shows all Sieve scripts stored on the server. The active script appears in <strong>bold</strong> with an <code>[active]</code> label. Right-click any script for quick actions.</td>
           </tr>
           <tr>
-            <td><strong>Script Editor</strong> (top-right pane)</td>
-            <td>Code editor with line numbers, current-line highlight, bracket matching, syntax highlighting, auto-indentation, inline find/replace, and server diagnostic line highlighting.</td>
+            <td><strong>Script Editor</strong> (top right)</td>
+            <td>Displays the selected script with line numbers, syntax highlighting, bracket matching, find/replace, and error line highlighting.</td>
           </tr>
           <tr>
-            <td><strong>Server Output Log</strong> (bottom-right pane)</td>
-            <td>Read-only chronological log (up to 500 lines) showing connection events, uploads, validation results, active script changes, and server errors.</td>
+            <td><strong>Server Output Log</strong> (bottom right)</td>
+            <td>Shows status messages for your actions, such as successful saves, syntax check results, active script changes, and server error messages.</td>
           </tr>
           <tr>
             <td><strong>Status Bar</strong> (bottom)</td>
-            <td>Displays connection identity (<code>Connected: user@host:port</code> or <code>Disconnected</code>), unsaved state (<code>Modified</code>), and cursor position (<code>Ln X, Col Y</code>).</td>
+            <td>Displays your current connection (<code>Connected: user@host:port</code> or <code>Disconnected</code>), whether the open script has unsaved changes (<code>Modified</code>), and your cursor position (<code>Ln X, Col Y</code>).</td>
           </tr>
         </tbody>
       </table>
 
       <div class="callout">
-        <strong>Note on Active Scripts:</strong> On a ManageSieve server, at most <strong>one</strong> script can be active at a time (or none if you run <code>Script -&gt; Deactivate All</code>). Many setups keep a single main script active and organize rules inside it.
+        <strong>Good to know:</strong> On a ManageSieve server, only <strong>one</strong> script can be active at a time (or none if you deactivate all scripts). Most users keep a single active script and put all their filter rules inside it.
       </div>
     </div>
 

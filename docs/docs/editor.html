@@ -31,161 +31,155 @@
       <a href="connections.html">Connections &amp; Auth</a>
       <a href="editor.html" class="active">Editor &amp; Scripts</a>
       <a href="rule-builder.html">Visual Rule Builder</a>
-      <a href="reference.html">Reference &amp; Troubleshooting</a>
+      <a href="reference.html">Shortcuts &amp; Troubleshooting</a>
     </div>
 
     <div id="content">
-      <h2>Script Lifecycle &amp; Server Operations</h2>
+      <h2>Managing Server Scripts</h2>
       <p>
-        The left <strong>Server Scripts</strong> list shows all scripts returned by <code>LISTSCRIPTS</code>.
-        The currently active script is rendered in <strong>bold</strong> with an <code>[active]</code> suffix.
-        ManageSieve GUI guards unsaved changes with a <strong>Save / Discard / Cancel</strong> prompt whenever
-        you switch scripts, reload, rename, close a tab, or quit the application.
+        The <strong>Server Scripts</strong> panel on the left shows all Sieve scripts on your mail
+        server. The currently active script is shown in <strong>bold</strong> with an
+        <code>[active]</code> label. If you have unsaved edits in the editor and try to switch scripts,
+        reload, rename, close the tab, or quit, ManageSieve GUI asks whether you want to
+        <strong>Save</strong>, <strong>Discard</strong>, or <strong>Cancel</strong>.
       </p>
 
       <table>
         <thead>
           <tr>
             <th>Action</th>
-            <th>Where</th>
-            <th>Server Behavior</th>
+            <th>How to run it</th>
+            <th>What it does</th>
           </tr>
         </thead>
         <tbody>
           <tr>
             <td><strong>New Script...</strong></td>
             <td><code>File</code>, Toolbar (<kbd>Ctrl</kbd>+<kbd>N</kbd>)</td>
-            <td>Prompts for a script name, checks for duplicates, initializes it with the <em>Empty Script</em> template, checks quota, and uploads it via <code>PUTSCRIPT</code>.</td>
+            <td>Asks for a new script name, initializes it with the <em>Empty Script</em> starter template, checks available space, and creates it on the server.</td>
           </tr>
           <tr>
             <td><strong>Save to Server</strong></td>
             <td><code>File</code>, Toolbar (<kbd>Ctrl</kbd>+<kbd>S</kbd>)</td>
-            <td>Checks server quota via <code>HAVESPACE</code> (aborts with a quota error if exceeded) and uploads the editor content via <code>PUTSCRIPT</code>.</td>
+            <td>Checks that your script fits within the server's storage quota and uploads your edits to the server.</td>
           </tr>
           <tr>
             <td><strong>Check Syntax</strong></td>
             <td><code>Script</code>, Toolbar (<kbd>Ctrl</kbd>+<kbd>K</kbd>)</td>
-            <td>Validates the current editor buffer via <code>CHECKSCRIPT</code> without saving or modifying server files.</td>
+            <td>Asks the server to validate your script without saving or changing anything on the server.</td>
           </tr>
           <tr>
             <td><strong>Compare with Server...</strong></td>
             <td><code>Script</code> (<kbd>Ctrl</kbd>+<kbd>D</kbd>)</td>
-            <td>Fetches the server copy via <code>GETSCRIPT</code> and displays a unified diff between <code>server/&lt;name&gt;</code> and <code>local/&lt;name&gt;</code>.</td>
+            <td>Opens a diff window showing the exact changes between your local edits and the version currently saved on the server.</td>
           </tr>
           <tr>
             <td><strong>Set Active</strong></td>
-            <td><code>Script</code>, Toolbar, Context Menu</td>
-            <td>Activates the selected script via <code>SETACTIVE</code>. Only one script can be active at a time.</td>
+            <td><code>Script</code>, Toolbar, Right-Click</td>
+            <td>Marks the selected script as active so the mail server runs it for incoming emails. Only one script can be active at a time.</td>
           </tr>
           <tr>
             <td><strong>Deactivate All</strong></td>
             <td><code>Script</code></td>
-            <td>Sends <code>SETACTIVE ""</code> so no Sieve script runs on incoming mail.</td>
+            <td>Deactivates the currently active script so no Sieve script runs on incoming mail.</td>
           </tr>
           <tr>
             <td><strong>Reload Script</strong></td>
-            <td><code>File</code>, Context Menu (<kbd>F5</kbd>)</td>
-            <td>Re-downloads the selected script from the server via <code>GETSCRIPT</code>.</td>
+            <td><code>File</code>, Right-Click (<kbd>F5</kbd>)</td>
+            <td>Downloads the selected script from the server again.</td>
           </tr>
           <tr>
             <td><strong>Rename...</strong></td>
-            <td><code>Script</code>, Context Menu</td>
-            <td>Renames the script on the server via <code>RENAMESCRIPT</code> and preserves its active state.</td>
+            <td><code>Script</code>, Right-Click</td>
+            <td>Renames the selected script on the server while keeping its active status if it was active.</td>
           </tr>
           <tr>
             <td><strong>Delete</strong></td>
-            <td><code>Script</code>, Toolbar, Context Menu (<kbd>Del</kbd>)</td>
-            <td>Asks for confirmation and deletes the script via <code>DELETESCRIPT</code>.</td>
+            <td><code>Script</code>, Toolbar, Right-Click (<kbd>Del</kbd>)</td>
+            <td>Asks for confirmation and permanently removes the script from the server.</td>
           </tr>
           <tr>
             <td><strong>Refresh</strong></td>
             <td><code>Server</code>, Toolbar (<kbd>Ctrl</kbd>+<kbd>R</kbd>)</td>
-            <td>Reloads the script list. If the current script has no local edits, it refreshes automatically; if modified locally and changed on the server, a notice is logged instead of overwriting your edits.</td>
+            <td>Refreshes the script list from the server. If you have unsaved local edits and the server copy changed, ManageSieve GUI warns you in the log instead of overwriting your work.</td>
           </tr>
           <tr>
             <td><strong>Import / Export</strong></td>
             <td><code>File</code></td>
-            <td>Import a local <code>.sieve</code> / <code>.siv</code> file into the editor, or export the editor content to <code>&lt;name&gt;.sieve</code>.</td>
+            <td>Load a local <code>.sieve</code> or <code>.siv</code> file into the editor, or save the current script to your computer as a <code>.sieve</code> file.</td>
           </tr>
         </tbody>
       </table>
 
-      <h2>Server Diagnostics &amp; Line Highlighting</h2>
+      <h2>Error &amp; Warning Highlighting</h2>
       <p>
-        When <strong>Check Syntax</strong> (<code>CHECKSCRIPT</code>) or <strong>Save to Server</strong>
-        returns diagnostics or errors containing line numbers (matching <code>line &lt;N&gt;</code>),
-        ManageSieve GUI parses those line numbers automatically:
+        When you run <strong>Check Syntax</strong> or <strong>Save to Server</strong> and the server
+        reports an error or warning with a line number:
       </p>
       <ul>
-        <li>Lines mentioning <code>warning</code> are highlighted in amber.</li>
-        <li>All other error lines are highlighted in red, and the cursor jumps directly to the first reported error/warning line.</li>
-        <li>Diagnostic highlights clear automatically as soon as you edit the text.</li>
+        <li>Warning lines are highlighted in amber and error lines are highlighted in red directly in the editor.</li>
+        <li>The cursor jumps automatically to the first reported line so you can fix it right away.</li>
+        <li>The highlights disappear automatically as soon as you start editing the script.</li>
       </ul>
 
       <h2>Code Editor Features</h2>
       <ul>
-        <li><strong>Fixed-width system font</strong> with no word-wrap and 4-space tab stops.</li>
-        <li><strong>Line number gutter</strong>: dynamically sized; highlights the active line number.</li>
-        <li><strong>Current line &amp; bracket matching</strong>: highlights the active line and matching <code>{ }</code> / <code>( )</code> pairs in bold.</li>
-        <li><strong>Smart indentation</strong>: pressing <kbd>Tab</kbd> inserts 4 spaces; pressing <kbd>Enter</kbd> preserves current indentation and adds 4 extra spaces if the trimmed line ends with <code>{</code>.</li>
-        <li><strong>Toggle Comment</strong> (<kbd>Ctrl</kbd>+<kbd>/</kbd>): comments or uncomments the current line or all selected lines with <code># </code> in a single undoable step.</li>
-        <li><strong>Inline Find / Replace</strong> (<kbd>Ctrl</kbd>+<kbd>F</kbd>): opens a bar below the editor with <em>Previous</em>, <em>Next</em> (wrapping around), <em>Replace</em>, and <em>Replace All</em>. Pre-fills with any single-line text selection.</li>
-        <li><strong>Palette-aware Syntax Highlighting</strong>: adapts colors for light and dark system themes and highlights:
-          <ul>
-            <li><strong>26 Control keywords</strong> (bold): <code>require</code>, <code>if</code>, <code>elsif</code>, <code>else</code>, <code>stop</code>, <code>keep</code>, <code>discard</code>, <code>redirect</code>, <code>fileinto</code>, <code>reject</code>, <code>ereject</code>, <code>vacation</code>, <code>set</code>, <code>setflag</code>, <code>addflag</code>, <code>removeflag</code>, <code>notify</code>, <code>denotify</code>, <code>include</code>, <code>return</code>, <code>global</code>, <code>foreverypart</code>, <code>break</code>, <code>extracttext</code>, <code>replace</code>, <code>enclose</code>.</li>
-            <li><strong>26 Test keywords</strong>: <code>address</code>, <code>allof</code>, <code>anyof</code>, <code>body</code>, <code>currentdate</code>, <code>date</code>, <code>duplicate</code>, <code>envelope</code>, <code>environment</code>, <code>exists</code>, <code>false</code>, <code>hasflag</code>, <code>header</code>, <code>ihave</code>, <code>mailboxexists</code>, <code>metadata</code>, <code>metadataexists</code>, <code>not</code>, <code>servermetadata</code>, <code>servermetadataexists</code>, <code>size</code>, <code>spamtest</code>, <code>string</code>, <code>true</code>, <code>valid_notify_method</code>, <code>virustest</code>.</li>
-            <li><strong>Tags &amp; comparators</strong> (<code>:is</code>, <code>:contains</code>, <code>:days</code>, etc.), <strong>numbers &amp; size suffixes</strong> (<code>100K</code>, <code>2M</code>), <strong>quoted strings</strong>, and both <code>#</code> line comments and <code>/* ... */</code> block comments.</li>
-          </ul>
-        </li>
+        <li><strong>Line numbers &amp; active line highlight</strong>: makes it easy to locate rules and server error lines.</li>
+        <li><strong>Bracket matching</strong>: placing the cursor next to <code>{ }</code> or <code>( )</code> highlights the matching pair.</li>
+        <li><strong>Smart indentation</strong>: automatically keeps indentation and indents further after an opening <code>{</code>.</li>
+        <li><strong>Toggle Comment</strong> (<kbd>Ctrl</kbd>+<kbd>/</kbd>): comments or uncomments the current line or all selected lines with <code># </code>.</li>
+        <li><strong>Find / Replace</strong> (<kbd>Ctrl</kbd>+<kbd>F</kbd>): opens a search bar below the editor with <em>Previous</em>, <em>Next</em>, <em>Replace</em>, and <em>Replace All</em>. If you select text before pressing <kbd>Ctrl</kbd>+<kbd>F</kbd>, it is pre-filled automatically.</li>
+        <li><strong>Syntax Highlighting</strong>: automatically adapts to light and dark desktop themes and highlights Sieve keywords (such as <code>require</code>, <code>if</code>, <code>fileinto</code>, <code>redirect</code>, <code>vacation</code>), tests (<code>address</code>, <code>header</code>, <code>size</code>), tags (<code>:contains</code>, <code>:is</code>, <code>:days</code>), strings, numbers, and comments (<code># ...</code> and <code>/* ... */</code>).</li>
       </ul>
 
       <h2>Built-in Script Templates</h2>
       <p>
-        Use <code>Edit -&gt; Insert Template</code> to insert any of the 7 built-in Sieve snippets at the cursor position:
+        Choose <code>Edit -&gt; Insert Template</code> to insert any of the 7 ready-made Sieve
+        examples at the cursor position:
       </p>
       <table>
         <thead>
           <tr>
             <th>Template</th>
             <th>Required Extensions</th>
-            <th>Purpose</th>
+            <th>What it does</th>
           </tr>
         </thead>
         <tbody>
           <tr>
             <td><strong>Empty Script</strong></td>
             <td><code>fileinto</code></td>
-            <td>Minimal starter header with a comment placeholder.</td>
+            <td>Minimal starter script with a <code>require</code> header and a comment.</td>
           </tr>
           <tr>
             <td><strong>Move by Sender</strong></td>
             <td><code>fileinto</code></td>
-            <td>Matches <code>address :is "from"</code> and moves matching messages to a folder with <code>stop;</code>.</td>
+            <td>Moves emails from a specific sender address into a dedicated folder.</td>
           </tr>
           <tr>
             <td><strong>Move by Subject</strong></td>
             <td><code>fileinto</code></td>
-            <td>Matches <code>header :contains "subject"</code> and files messages into a project folder.</td>
+            <td>Moves emails whose subject contains a keyword (such as <code>[Project]</code>) into a folder.</td>
           </tr>
           <tr>
             <td><strong>Out-of-Office Vacation</strong></td>
             <td><code>vacation</code></td>
-            <td>Sends an automatic reply at most once every <code>:days 7</code>.</td>
+            <td>Sends an automatic vacation reply at most once every 7 days per sender.</td>
           </tr>
           <tr>
             <td><strong>Forward and Keep Copy</strong></td>
             <td><em>none</em></td>
-            <td>Forwards matching mail via <code>redirect</code> while keeping a local copy via <code>keep;</code>.</td>
+            <td>Forwards matching emails to another address while keeping a copy in your inbox.</td>
           </tr>
           <tr>
             <td><strong>Spam Filter</strong></td>
             <td><code>fileinto</code></td>
-            <td>Checks <code>X-Spam-Flag</code> for <code>YES</code> and moves spam to <code>Junk</code>.</td>
+            <td>Moves messages marked with <code>X-Spam-Flag: YES</code> into the <code>Junk</code> folder.</td>
           </tr>
           <tr>
             <td><strong>Mailing List</strong></td>
             <td><code>fileinto</code>, <code>subaddress</code></td>
-            <td>Filters messages by <code>List-Id</code> header into a dedicated subfolder.</td>
+            <td>Sorts mailing list messages by their <code>List-Id</code> header into a subfolder.</td>
           </tr>
         </tbody>
       </table>
